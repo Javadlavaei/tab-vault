@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Tab Vault</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <input id="search" type="search" placeholder="Search open tabs..." autofocus>
+    <div class="actions">
+      <button id="dedupeBtn" title="Close duplicate tabs">Dedupe</button>
+      <button id="groupBtn" title="Group tabs by domain">Group</button>
+    </div>
+  </header>
+
+  <ul id="tabList" class="list"></ul>
+
+  <section class="vault-section">
+    <form id="saveForm">
+      <input id="vaultName" type="text" placeholder="Save window as workspace...">
+      <button type="submit">Save</button>
+    </form>
+    <ul id="vaultList" class="list vaults"></ul>
+    <div class="io-row">
+      <button id="exportBtn" class="ghost">Export JSON</button>
+      <label class="ghost file-label">
+        Import JSON
+        <input id="importInput" type="file" accept="application/json" hidden>
+      </label>
+      <span id="status" class="status"></span>
+    </div>
+  </section>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
