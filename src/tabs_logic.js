@@ -6,7 +6,10 @@ const TRACKING_PARAMS = [
   "utm_content",
   "fbclid",
   "gclid",
-  "ref"
+  "ref",
+  "mc_cid",
+  "mc_eid",
+  "igshid"
 ];
 
 export function canonicalUrl(rawUrl) {
