@@ -126,6 +126,11 @@ searchEl.addEventListener("keydown", async (e) => {
     renderTabs();
   } else if (e.key === "Enter" && visibleTabs[selectedIndex]) {
     const target = visibleTabs[selectedIndex];
+    if (e.shiftKey) {
+      await chrome.tabs.remove(target.id);
+      await loadTabs();
+      return;
+    }
     await chrome.tabs.update(target.id, { active: true });
     await chrome.windows.update(target.windowId, { focused: true });
     window.close();
