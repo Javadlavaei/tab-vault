@@ -30,6 +30,18 @@ export function fuzzyScore(query, target) {
   return qi === q.length ? score : -1;
 }
 
+export function filterByHost(tabs, host) {
+  const h = (host || "").trim().toLowerCase();
+  if (!h) return [...tabs];
+  return tabs.filter((tab) => {
+    try {
+      return new URL(tab.url).hostname.toLowerCase().includes(h);
+    } catch {
+      return false;
+    }
+  });
+}
+
 export function rankTabs(tabs, query) {
   const q = (query || "").trim();
   if (!q) return [...tabs];
