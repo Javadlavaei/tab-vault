@@ -1,4 +1,4 @@
-import { rankTabs } from "../src/fuzzy.js";
+import { filterByHost, rankTabs } from "../src/fuzzy.js";
 import { deleteVault, listVaults, mergeVaults, saveVault } from "../src/storage.js";
 import {
   buildVaultSnapshot,
@@ -30,7 +30,14 @@ function flash(msg) {
 }
 
 function renderTabs() {
-  visibleTabs = rankTabs(allTabs, searchEl.value);
+  const raw = searchEl.value.trim();
+  if (raw.startsWith("site:")) {
+    const [token, ...rest] = raw.split(/\s+/);
+    const filtered = filterByHost(allTabs, token.slice(5));
+    visibleTabs = rankTabs(filtered, rest.join(" "));
+  } else {
+    visibleTabs = rankTabs(allTabs, raw);
+  }
   if (selectedIndex >= visibleTabs.length) selectedIndex = Math.max(0, visibleTabs.length - 1);
   tabListEl.innerHTML = "";
 
