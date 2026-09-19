@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Tab Vault",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Local-first fuzzy tab switcher, duplicate tab cleaner, and workspace saver.",
   "permissions": ["tabs", "storage", "tabGroups"],
   "action": {

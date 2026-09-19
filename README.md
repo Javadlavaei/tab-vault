@@ -5,7 +5,8 @@ Local-first Chrome extension (Manifest V3) for switching tabs with fuzzy search,
 ## Features
 
 - Keyboard-first fuzzy tab switcher (`Ctrl+Shift+K` / `Cmd+Shift+K`)
-- Arrow key navigation + `Enter` to jump across windows
+- Arrow key navigation + `Enter` to jump (`Shift+Enter` to close)
+- Supports `site:<domain>` filter in the search input
 - One-click duplicate cleanup (ignores hashes and `utm_*`/`fbclid`/`gclid` params)
 - Group current window tabs by domain using native Chrome Tab Groups
 - Save and restore named workspaces in a new window
